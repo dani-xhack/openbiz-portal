@@ -28,7 +28,7 @@ select.da option{background:#0f172a;color:#fff}
 <main style="width:100%;max-width:1000px;text-align:left;align-items:stretch">
 
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
-<div><h2>Client Cabinet: {{ user.username }}</h2><p style="font-size:.85rem;color:var(--text-muted);margin:0">Телефон для связи: {{ user.first_name|default:"не указан" }}</p></div>
+<div><h2>Client Cabinet: {{ user.username }}</h2><p style="font-size:.85rem;color:var(--text-muted);margin:0">Contact Phone: {{ user.first_name|default:"not specified" }}</p></div>
 <a href="{% url 'logout' %}" class="btn" style="padding:.5rem 1.2rem;font-size:.9rem">Logout</a>
 </div>
 
@@ -37,19 +37,19 @@ select.da option{background:#0f172a;color:#fff}
 <div class="service-card" style="padding:1.5rem;margin-bottom:2rem;border-color:var(--accent)">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
     <div>
-      <h3 style="margin:0 0 .3rem;color:var(--accent)">Подписка 1С:Фреш: {{ profile.get_fresh_tariff_display }}</h3>
+      <h3 style="margin:0 0 .3rem;color:var(--accent)">Cloud Subscription: {{ profile.get_fresh_tariff_display }}</h3>
       <p style="margin:0;font-size:.88rem;color:var(--text-muted)">
-        Сеансов: <b>{{ profile.fresh_sessions }}</b> &bull;
-        Действует до: <b>{% if profile.fresh_expires_at %}{{ profile.fresh_expires_at|date:"d.m.Y" }}{% else %}ожидает активации{% endif %}</b>
+        Seats: <b>{{ profile.fresh_sessions }}</b> &bull;
+        Valid until: <b>{% if profile.fresh_expires_at %}{{ profile.fresh_expires_at|date:"d.m.Y" }}{% else %}pending activation{% endif %}</b>
       </p>
     </div>
     {% if profile.fresh_tariff != 'none' %}
-    <a href="{{ profile.fresh_url }}" target="_blank" class="btn" style="padding:.5rem 1.1rem;font-size:.88rem;margin:0">Войти в базу 1С:Фреш →</a>
+    <a href="{{ profile.fresh_url }}" target="_blank" class="btn" style="padding:.5rem 1.1rem;font-size:.88rem;margin:0">Open Cloud Workspace →</a>
     {% endif %}
   </div>
 
   <details style="margin-bottom:1rem;background:rgba(0,0,0,.2);padding:.8rem 1rem;border-radius:12px">
-    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.92rem">Реквизиты ИП / ООО для счетов и УПД {% if profile.inn %}(ИНН {{ profile.inn }}){% else %}(заполните для счёта){% endif %}</summary>
+    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.92rem">Company &amp; Tax Details for Invoices УПД {% if profile.inn %}(ИНН {{ profile.inn }}){% else %}(заполните для счёта){% endif %}</summary>
     <form method="POST" style="margin-top:.8rem">{% csrf_token %}
       <input type="hidden" name="action" value="profile">
       <input type="text" name="company_name" value="{{ profile.company_name }}" placeholder="ИП Иванов Иван Иванович или ООО «Ромашка»" class="da">
@@ -57,7 +57,7 @@ select.da option{background:#0f172a;color:#fff}
         <input type="text" name="inn" value="{{ profile.inn }}" placeholder="ИНН (10 или 12 цифр)" class="da" style="margin-bottom:0">
         <input type="text" name="kpp" value="{{ profile.kpp }}" placeholder="КПП (только для ООО)" class="da" style="margin-bottom:0">
       </div>
-      <button type="submit" class="btn" style="margin-top:.8rem;padding:.5rem 1.2rem;font-size:.88rem">Сохранить реквизиты</button>
+      <button type="submit" class="btn" style="margin-top:.8rem;padding:.5rem 1.2rem;font-size:.88rem">Save Company Details</button>
     </form>
   </details>
 
@@ -119,7 +119,7 @@ select.da option{background:#0f172a;color:#fff}
         <input type="text" id="cab-f-fio" placeholder="Фамилия, имя, отчество" required class="da" style="margin-bottom:0">
         <input type="tel" id="cab-f-phone" value="{{ user.first_name }}" placeholder="Телефон для связи" required class="da" style="margin-bottom:0">
       </div>
-      <button type="submit" class="btn" style="margin-top:.8rem;padding:.55rem 1.3rem;font-size:.9rem">Отправить заявку на подключение →</button>
+      <button type="submit" class="btn" style="margin-top:.8rem;padding:.55rem 1.3rem;font-size:.9rem">Submit Ticket на подключение →</button>
       <p id="cab-tb-ok" style="display:none;color:#4ade80;font-weight:600;margin:.7rem 0 0;font-size:.9rem">Заявка принята! Передаю данные на подключение в Т-Бизнес и свяжусь с вами.</p>
     </form>
   </details>
@@ -128,7 +128,7 @@ select.da option{background:#0f172a;color:#fff}
   <div style="margin-top:1rem;overflow-x:auto">
     <table style="width:100%;border-collapse:collapse;font-size:.86rem;text-align:left">
       <thead><tr style="border-bottom:1px solid var(--glass-border);color:var(--text-muted)">
-        <th class="tc">Счёт</th><th class="tc">Дата</th><th class="tc">Сумма</th><th class="tc">Оплата</th><th class="tc">1С:Фреш</th><th class="tc"></th>
+        <th class="tc">Счёт</th><th class="tc">Date</th><th class="tc">Сумма</th><th class="tc">Оплата</th><th class="tc">1С:Фреш</th><th class="tc"></th>
       </tr></thead>
       <tbody>
       {% for inv in invoices %}
@@ -150,25 +150,25 @@ select.da option{background:#0f172a;color:#fff}
 <div class="service-card" style="padding:1.5rem;margin-bottom:2rem">
 <h3 style="margin-bottom:1rem;color:var(--accent)">Создать обращение в техподдержку</h3>
 <form method="POST" style="margin:0">{% csrf_token %}
-<input type="text" name="subject" placeholder="Тема обращения (например: Настройка отчёта 1С)" required class="da">
+<input type="text" name="subject" placeholder="Ticket Subject (например: Настройка отчёта 1С)" required class="da">
 <textarea name="description" rows="3" placeholder="Опишите задачу или проблему..." required class="da"></textarea>
 <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
 <select name="priority" class="da" style="width:220px;margin-bottom:0">
 <option value="normal">Приоритет: Обычно</option>
 <option value="urgent">Приоритет: Срочно</option>
 </select>
-<button type="submit" class="btn" style="padding:.65rem 1.5rem;font-size:.95rem">Отправить заявку</button>
+<button type="submit" class="btn" style="padding:.65rem 1.5rem;font-size:.95rem">Submit Ticket</button>
 </div>
 </form>
 </div>
 
 <div id="live-area">
 {% if tickets %}
-<h3 style="margin-bottom:.8rem">Мои заявки ({{tickets|length}})</h3>
+<h3 style="margin-bottom:.8rem">My Tickets ({{tickets|length}})</h3>
 <div class="service-card" style="padding:.8rem;margin-bottom:1.5rem;overflow-x:auto">
 <table style="width:100%;border-collapse:collapse;font-size:.9rem;text-align:left">
 <thead><tr style="border-bottom:1px solid var(--glass-border);color:var(--text-muted)">
-<th class="tc">№</th><th class="tc">Тема</th><th class="tc">Приоритет</th><th class="tc">Остаток пакета</th><th class="tc">Статус</th>
+<th class="tc">№</th><th class="tc">Subject</th><th class="tc">Приоритет</th><th class="tc">Остаток пакета</th><th class="tc">Status</th>
 </tr></thead>
 <tbody>
 {% for t in tickets %}
@@ -191,7 +191,7 @@ select.da option{background:#0f172a;color:#fff}
 <strong id="d-t" style="font-size:1.1rem">#{{f.id}} — {{f.subject}}</strong>
 <b id="d-s" style="color:var(--accent)">{{f.get_status_display}}</b>
 </div>
-<p style="font-size:.9rem;margin-bottom:.75rem"><b>Осталось по пакету:</b> <b id="d-rm" style="color:#4ade80">{{f.remaining_time}}</b> мин. (затрачено: <span id="d-tm">{{f.time_spent}}</span> мин.)</p>
+<p style="font-size:.9rem;margin-bottom:.75rem"><b>Осталось по пакету:</b> <b id="d-rm" style="color:#4ade80">{{f.remaining_time}}</b> min. (затрачено: <span id="d-tm">{{f.time_spent}}</span> min.)</p>
 <p id="d-d" style="background:rgba(0,0,0,.2);padding:.9rem;border-radius:10px;white-space:pre-wrap;font-size:.95rem">{{f.description}}</p>
 <div id="d-rsb" style="{% if not f.result or f.status == 'new' or f.status == 'in_progress' %}display:none;{% endif %}margin-top:1rem;background:rgba(74,222,128,.1);border:1px solid #4ade80;padding:.8rem;border-radius:10px;color:#bbf7d0">
 <b>Ответ специалиста:</b> <span id="d-rs">{{f.result|default:""}}</span>

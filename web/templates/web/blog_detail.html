@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ post.title }} | Блог [Your Brand Name]</title>
+<title>{{ post.title }} | Blog [Your Brand Name]</title>
 <meta name="description" content="{{ post.meta_description|default:post.text|truncatechars:160 }}">
 {% if post.keywords %}<meta name="keywords" content="{{ post.keywords }}">{% endif %}
 <meta property="og:type" content="article">
@@ -38,7 +38,7 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://open.danisystems.top"},
-        {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://open.danisystems.top"},
+        {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://open.danisystems.top"},
         {"@type": "ListItem", "position": 3, "name": "{{ post.title|escapejs }}", "item": "https://open.danisystems.top{{ post.id }}/"}
       ]
     }
@@ -79,13 +79,13 @@
     <nav aria-label="Навигация по статьям" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem">
         {% if prev_post %}
         <a href="/blog/{{ prev_post.id }}/" class="service-card" style="text-decoration:none;text-align:left;padding:1.1rem 1.25rem;margin:0">
-            <small style="color:var(--text-muted);display:block;margin-bottom:.3rem">← Предыдущая статья</small>
+            <small style="color:var(--text-muted);display:block;margin-bottom:.3rem">← Previous Article</small>
             <strong style="color:var(--accent);font-size:.95rem;line-height:1.35;display:block">{{ prev_post.title }}</strong>
         </a>
         {% endif %}
         {% if next_post %}
         <a href="/blog/{{ next_post.id }}/" class="service-card" style="text-decoration:none;text-align:left;padding:1.1rem 1.25rem;margin:0">
-            <small style="color:var(--text-muted);display:block;margin-bottom:.3rem">Следующая статья →</small>
+            <small style="color:var(--text-muted);display:block;margin-bottom:.3rem">Next Article →</small>
             <strong style="color:var(--accent);font-size:.95rem;line-height:1.35;display:block">{{ next_post.title }}</strong>
         </a>
         {% endif %}
@@ -100,6 +100,6 @@
 </main>
 </div>
 
-<footer><p>&copy; 2026 {{ platform_requisites }}. Все права защищены.</p></footer>
+<footer><p>&copy; 2026 {{ platform_requisites }}. All rights reserved.</p></footer>
 </body>
 </html>

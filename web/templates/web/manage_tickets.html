@@ -39,7 +39,7 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
 <div class="glass-bg service-card tbl-box" style="padding:1.2rem;text-align:left;border-color:#c084fc">
 <h2 style="font-size:1.15rem;color:#c084fc;margin-bottom:.8rem">Заявки на проверку ({{ review_tickets|length }})</h2>
 <table>
-<thead><tr><th>№</th><th>Клиент</th><th>Задача</th><th>Партнёр</th><th>Остаток пакета</th><th>Дата</th></tr></thead>
+<thead><tr><th>№</th><th>Client</th><th>Задача</th><th>Партнёр</th><th>Остаток пакета</th><th>Дата</th></tr></thead>
 <tbody>
 {% for t in review_tickets %}
 <tr onclick="openTicket(this)"
@@ -64,9 +64,9 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
 </div>
 {% endif %}
 <div class="glass-bg service-card tbl-box" style="padding:1.2rem;text-align:left">
-<h2 style="font-size:1.15rem;color:var(--accent);margin-bottom:.8rem">Все заявки ({{ tickets|length }})</h2>
+<h2 style="font-size:1.15rem;color:var(--accent);margin-bottom:.8rem">All Tickets ({{ tickets|length }})</h2>
 <table>
-<thead><tr><th>№</th><th>Клиент</th><th>Задача</th><th>Статус</th><th>Партнёр</th><th>Остаток пакета</th><th>Дата</th></tr></thead>
+<thead><tr><th>№</th><th>Client</th><th>Задача</th><th>Status</th><th>Партнёр</th><th>Остаток пакета</th><th>Дата</th></tr></thead>
 <tbody>
 {% for t in tickets %}
 <tr onclick="openTicket(this)"
@@ -116,7 +116,7 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
 <textarea name="comment" id="det-comment" rows="2" placeholder="Комментарий при возврате на доработку (необязательно при закрытии)..." class="inp"></textarea>
 <div style="display:flex;gap:.8rem;flex-wrap:wrap">
 <button type="submit" name="action" value="close" class="btn" style="margin:0;background:#22c55e;color:#0f172a">Закрыть заявку</button>
-<button type="submit" name="action" value="rework" class="btn" style="margin:0;background:rgba(248,113,113,.2);border:1px solid #f87171;color:#fca5a5;box-shadow:none">Вернуть на доработку</button>
+<button type="submit" name="action" value="rework" class="btn" style="margin:0;background:rgba(248,113,113,.2);border:1px solid #f87171;color:#fca5a5;box-shadow:none">Return for Revision</button>
 </div>
 </form>
 </div>
@@ -127,7 +127,7 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
 {% csrf_token %}
 <label style="display:block;font-size:.85rem;color:var(--text-muted);margin-bottom:.3rem">Исполнитель (партнёр):</label>
 <select name="partner_id" id="det-partner" class="inp" onchange="this.form.submit()">
-<option value="">— Не назначен (делаю сам) —</option>
+<option value="">— Unassigned (делаю сам) —</option>
 {% for p in partners %}
 <option value="{{ p.id }}">{{ p.user.username }}</option>
 {% endfor %}

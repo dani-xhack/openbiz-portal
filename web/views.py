@@ -50,7 +50,7 @@ def register_user(request, role='client'):
         elif role != 'partner' and request.POST.get('agree_pdn') != 'on':
             error = 'Необходимо дать согласие на обработку персональных данных (152-ФЗ).'
         elif role == 'partner' and request.POST.get('agree_offer') != 'on':
-            error = 'Необходимо принять условия партнёрской оферты.'
+            error = 'You must accept the terms партнёрской оферты.'
         elif User.objects.filter(username=username).exists():
             error = 'Этот логин уже занят.'
         else:

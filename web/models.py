@@ -49,9 +49,9 @@ class Review(models.Model):
 
 class Ticket(models.Model):
     STATUS_CHOICES = [
-        ('new', 'Новая'),
-        ('in_progress', 'В работе'),
-        ('on_review', 'На проверке'),
+        ('new', 'New'),
+        ('in_progress', 'In Progress'),
+        ('on_review', 'On Review'),
         ('closed', 'Закрыта'),
     ]
 
@@ -164,9 +164,9 @@ class ClientProfile(models.Model):
 
 class Invoice(models.Model):
     STATUS_CHOICES = [
-        ('unpaid', 'Ожидает оплаты'),
-        ('paid', 'Оплачен'),
-        ('cancelled', 'Отменён'),
+        ('unpaid', 'Pending Payment'),
+        ('paid', 'Paid'),
+        ('cancelled', 'Cancelled'),
     ]
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='invoices', verbose_name="Клиент")
     number = models.CharField(max_length=30, unique=True, verbose_name="Номер счёта")

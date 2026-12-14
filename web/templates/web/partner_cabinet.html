@@ -17,7 +17,7 @@
 <div class="site-wrapper" style="display:flex;flex-direction:column;align-items:center;min-height:70vh">
 <main style="width:100%;max-width:1000px;text-align:left;align-items:stretch">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
-<h2>Партнёр: {{ user.username }}</h2>
+<h2>Specialist: {{ user.username }}</h2>
 <a href="{% url 'logout' %}" class="btn" style="padding:.5rem 1.2rem;font-size:.9rem">Logout</a>
 </div>
 
@@ -26,13 +26,13 @@
 <div class="service-card" style="padding:.8rem;margin-bottom:1.5rem;overflow-x:auto">
 <table style="width:100%;border-collapse:collapse;font-size:.9rem;text-align:left">
 <thead><tr style="border-bottom:1px solid var(--glass-border);color:var(--text-muted)">
-<th class="tc">№</th><th class="tc">Тема</th><th class="tc">Клиент</th><th class="tc">Осталось</th><th class="tc">Статус</th><th class="tc">Действия</th>
+<th class="tc">№</th><th class="tc">Subject</th><th class="tc">Client</th><th class="tc">Remaining</th><th class="tc">Status</th><th class="tc">Actions</th>
 </tr></thead>
 <tbody>
 {% for t in tickets %}
 <tr class="tr {% if forloop.first %}act{% endif %}" onclick="sel(this)" data-id="{{t.id}}" data-sub="{{t.subject}}" data-sc="{{t.status}}" data-st="{{t.get_status_display}}" data-cl="{{t.client_name}}" data-ph="{{t.phone|default:'нет'}}" data-ds="{{t.description}}" data-dt="{{t.created_at|date:'d.m.Y H:i'}}" data-rs="{{t.result|default:''}}" data-tm="{{t.time_spent}}" data-rm="{{t.remaining_time}}" data-rv="{{t.revision_comment|default:''}}">
 <td class="tc">#{{t.id}}</td>
-<td class="tc"><strong>{{t.subject}}</strong>{% if t.revision_comment %}<br><small style="color:#ff6b6b">⚠ Доработка</small>{% endif %}</td>
+<td class="tc"><strong>{{t.subject}}</strong>{% if t.revision_comment %}<br><small style="color:#ff6b6b">⚠ Revision Needed</small>{% endif %}</td>
 <td class="tc">{{t.client_name}}</td>
 <td class="tc"><b style="color:{% if t.remaining_time < 0 %}#ff6b6b{% else %}#4ade80{% endif %}">{{t.remaining_time}} м.</b></td>
 <td class="tc"><b style="color:var(--accent)">{{t.get_status_display}}</b></td>
