@@ -34,7 +34,7 @@
 <p style="margin:0 auto 1.1rem;max-width:720px;line-height:1.55"><b>[Your Custom Copy Placeholder]</b> [Your Custom Copy Placeholder]<br><span style="font-size:.86rem">[Your Custom Copy Placeholder]<a href="#fresh-1c" style="color:var(--accent);text-decoration:underline">[Your Custom Copy Placeholder]↓</a></span></p>
 <div style="display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap;font-size:.75rem;margin-bottom:1.3rem">
   <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.08);color:var(--accent)">[Your Custom Copy Placeholder]</span>
-  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.08);color:var(--accent)">[Your Custom Copy Placeholder]₽)</span>
+  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.08);color:var(--accent)">[Your Custom Copy Placeholder]$)</span>
   <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.08);color:var(--accent)">[Your Custom Copy Placeholder]</span>
   <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.08);color:var(--accent)">[Your Custom Copy Placeholder]</span>
 </div>
@@ -56,10 +56,7 @@
   <input type="text" id="f-fio" placeholder="[Full Name]" required style="margin:0">
   <input type="tel" id="f-phone" placeholder="[Phone / Email / Messenger]" required style="margin:0">
 </div>
-<label style="display:flex;align-items:flex-start;gap:.6rem;text-align:left;font-size:.82rem;color:var(--text-muted);line-height:1.35;margin:.2rem 0">
-<input type="checkbox" name="agree_pdn" required style="width:16px;height:16px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
-<span>[Your Custom Copy Placeholder]<a href="/privacy/" target="_blank" style="color:var(--accent)">[Your Custom Copy Placeholder]</a> [Your Custom Copy Placeholder]<a href="/offer/" target="_blank" style="color:var(--accent)">[Your Custom Copy Placeholder]</a>.</span>
-</label>
+
 <button type="submit" class="btn" style="width:100%">Submit Lead Request</button>
 </form>
 <p id="tb-ok" style="display:none;color:#4ade80;font-weight:600;margin-top:.8rem;text-align:center">Request received! We will review it and reach out shortly.</p>
@@ -131,7 +128,7 @@
 <div class="service-card" style="display:flex;flex-direction:column;justify-content:space-between">
 <div>
 <h3>[Your Starter Package]</h3>
-<p style="color:var(--accent);font-weight:700;font-size:1.25rem;margin:.5rem 0">[Your Custom Copy Placeholder]₽</p>
+<p style="color:var(--accent);font-weight:700;font-size:1.25rem;margin:.5rem 0">[Your Custom Copy Placeholder]$</p>
 <p style="font-size:.9rem;color:var(--text-muted)">[Your Custom Copy Placeholder]</p>
 <ul style="text-align:left;margin:1rem 0">
 <li>[Your Custom Copy Placeholder]</li>
@@ -145,7 +142,7 @@
 <div class="service-card" style="display:flex;flex-direction:column;justify-content:space-between;border-color:var(--accent)">
 <div>
 <h3>[Your Support Bundle]</h3>
-<p style="color:var(--accent);font-weight:700;font-size:1.25rem;margin:.5rem 0">[Your Custom Copy Placeholder]₽ / мес</p>
+<p style="color:var(--accent);font-weight:700;font-size:1.25rem;margin:.5rem 0">[Your Custom Copy Placeholder]$ / мес</p>
 <p style="font-size:.9rem;color:var(--text-muted)">5 [Your Custom Copy Placeholder]</p>
 <ul style="text-align:left;margin:1rem 0">
 <li>5 [Your Custom Copy Placeholder]</li>
@@ -163,7 +160,7 @@
 <strong style="color:var(--accent);font-size:1.05rem">[Your Custom Copy Placeholder]</strong>
 <p style="font-size:.9rem;color:var(--text-muted);margin:.3rem 0 0">[Your Custom Copy Placeholder]</p>
 </div>
-<span style="font-weight:700;color:var(--accent);white-space:nowrap">[Your Custom Copy Placeholder]₽</span>
+<span style="font-weight:700;color:var(--accent);white-space:nowrap">[Your Custom Copy Placeholder]$</span>
 </div>
 
 <div class="service-card" style="width:100%;margin-top:1rem;padding:1.1rem 1.5rem;text-align:left;border-color:rgba(0,210,255,.35)">
@@ -177,188 +174,7 @@
 
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
     <div>
-      <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">[Your Custom Copy Placeholder]</label>
-      <select id="c-tariff" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
-        <option value="none">[Your Custom Copy Placeholder]</option>
-        <option value="trial">[Your Custom Copy Placeholder]</option>
-        <option value="base" selected>[Your Custom Copy Placeholder]</option>
-        <option value="prof">[Your Custom Copy Placeholder]</option>
-      </select>
-    </div>
-
-    <div>
-      <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">[Your Custom Copy Placeholder]</label>
-      <select id="c-months" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
-        <option value="1">1 [Your Custom Copy Placeholder]</option>
-        <option value="3">3 [Your Custom Copy Placeholder]</option>
-        <option value="6">6 [Your Custom Copy Placeholder]</option>
-        <option value="12" selected>12 [Your Custom Copy Placeholder]</option>
-      </select>
-    </div>
-
-    <div>
-      <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">[Your Custom Copy Placeholder]</label>
-      <select id="c-sessions" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
-        <option value="0" selected>[Your Custom Copy Placeholder]</option>
-        <option value="1">+1 [Your Custom Copy Placeholder]</option>
-        <option value="2">+2 [Your Custom Copy Placeholder]</option>
-        <option value="3">+3 [Your Custom Copy Placeholder]</option>
-      </select>
-    </div>
-  </div>
-
-  <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--glass-border);display:flex;flex-direction:column;gap:.55rem">
-    <span style="font-size:.82rem;color:var(--text-muted)">[Your Custom Copy Placeholder][Your Brand Name] ([Your Custom Copy Placeholder]</span>
-    <label style="display:flex;align-items:center;gap:.55rem;font-size:.92rem;cursor:pointer">
-      <input type="checkbox" id="c-start" checked onchange="updCalc()" style="accent-color:var(--accent);width:16px;height:16px">
-      <span>[Your Starter Package] — [Your Custom Copy Placeholder]<b>4 500 ₽</b></span>
-    </label>
-    <label style="display:flex;align-items:center;gap:.55rem;font-size:.92rem;cursor:pointer">
-      <input type="checkbox" id="c-comfort" onchange="updCalc()" style="accent-color:var(--accent);width:16px;height:16px">
-      <span>[Your Support Bundle] — 5 [Your Custom Copy Placeholder]<b>7 500 ₽</b></span>
-    </label>
-    <label style="display:flex;align-items:center;gap:.55rem;font-size:.92rem;cursor:pointer">
-      <input type="checkbox" id="c-bank" onchange="updCalc()" style="accent-color:var(--accent);width:16px;height:16px">
-      <span>[Your Custom Copy Placeholder]<b>2 500 ₽</b></span>
-    </label>
-  </div>
-
-  <div style="margin-top:1.2rem;padding:1rem 1.2rem;border-radius:12px;background:rgba(0,210,255,.07);border:1px solid rgba(0,210,255,.28);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
-    <div>
-      <div id="c-breakdown" style="font-size:.84rem;color:var(--text-muted);line-height:1.45"></div>
-      <div style="font-size:1.3rem;font-weight:700;color:var(--accent);margin-top:.25rem">[Your Custom Copy Placeholder]<span id="c-total">22 600 ₽</span></div>
-    </div>
-    <a href="#contact" class="btn" style="margin:0" onclick="applyCalc()">Apply Estimate</a>
-  </div>
-</div>
-</section>
-<section >
-<h2>How We Work</h2>
-<div class="pill-grid">
-<div class="service-card" style="margin:0;text-align:left"><span class="step-num">1</span><h3>[Your Custom Copy Placeholder]</h3><p style="font-size:.9rem;color:var(--text-muted)">[Your Custom Copy Placeholder]MAX, [Your Custom Copy Placeholder]</p></div>
-<div class="service-card" style="margin:0;text-align:left"><span class="step-num">2</span><h3>[Your Custom Copy Placeholder]</h3><p style="font-size:.9rem;color:var(--text-muted)">[Your Custom Copy Placeholder]</p></div>
-<div class="service-card" style="margin:0;text-align:left"><span class="step-num">3</span><h3>[Your Custom Copy Placeholder]</h3><p style="font-size:.9rem;color:var(--text-muted)">[Your Custom Copy Placeholder]</p></div>
-<div class="service-card" style="margin:0;text-align:left"><span class="step-num">4</span><h3>[Your Custom Copy Placeholder]</h3><p style="font-size:.9rem;color:var(--text-muted)">[Your Custom Copy Placeholder]</p></div>
-</div>
-</section>
-
-<section id="faq" class="faq">
-<h2>Frequently Asked Questions</h2>
-<details class="faq-item">
-<summary>[Your Custom Copy Placeholder]</summary>
-<p>[Your Custom Copy Placeholder][Your Brand Name] [Your Custom Copy Placeholder]</p>
-</details>
-<details class="faq-item">
-<summary>[Your Custom Copy Placeholder]</summary>
-<p>[Your Custom Copy Placeholder]</p>
-</details>
-<details class="faq-item">
-<summary>[Your Custom Copy Placeholder]</summary>
-<p>[Your Custom Copy Placeholder]</p>
-</details>
-<details class="faq-item">
-<summary>[Your Custom Copy Placeholder]</summary>
-<p>[Your Custom Copy Placeholder]</p>
-</details>
-<details class="faq-item">
-<summary>[Your Custom Copy Placeholder]</summary>
-<p>[Your Custom Copy Placeholder]₽) [Your Custom Copy Placeholder]</p>
-</details>
-<details class="faq-item">
-<summary>[Your Custom Copy Placeholder]</summary>
-<p>1[Your Custom Copy Placeholder]</p>
-</details>
-<details class="faq-item">
-<summary>[Your Custom Copy Placeholder]</summary>
-<p>[Your Custom Copy Placeholder]</p>
-</details>
-</section>
-
-{% if latest_posts %}
-<section id="latest-blog" >
-<h2>[Here Go Your SEO Articles]</h2>
-<div class="pill-grid">
-{% for post in latest_posts %}
-<article class="service-card" style="margin:0;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
-<div>
-<span style="font-size:.78rem;color:var(--accent)">{{ post.created_at|date:"d.m.Y" }}</span>
-<h3 style="margin:.4rem 0 .6rem;font-size:1.05rem;line-height:1.35"><a href="/blog/{{ post.id }}/" style="color:var(--text-main);text-decoration:none">{{ post.title }}</a></h3>
-<p style="font-size:.88rem;color:var(--text-muted);line-height:1.5;margin:0">{{ post.meta_description|default:post.text|truncatechars:130 }}</p>
-</div>
-<a href="/blog/{{ post.id }}/" style="display:inline-block;margin-top:1rem;color:var(--accent);font-size:.88rem;font-weight:600;text-decoration:none">[Your Custom Copy Placeholder]→</a>
-</article>
-{% empty %}
-<div class="service-card" style="text-align:left"><small style="color:var(--text-muted)">2026-12-15</small><h3>[Your SEO Article #1 Title]</h3><p>[Here goes your article excerpt with automatic Schema.org markup, dynamic sitemap.xml, and internal markdown links.]</p><a href="/blog/" style="color:var(--accent);font-weight:600">Read article →</a></div>
-<div class="service-card" style="text-align:left"><small style="color:var(--text-muted)">2026-12-15</small><h3>[Your SEO Article #2 Title]</h3><p>[Automatically linked to previous/next posts via built-in navigation cards and lead capture form.]</p><a href="/blog/" style="color:var(--accent);font-weight:600">Read article →</a></div>
-{% endfor %}
-</div>
-<div style="margin-top:1.4rem;text-align:center">
-<a href="/blog/" class="btn" style="background:rgba(255,255,255,.06);border:1px solid var(--glass-border);box-shadow:none">All Blog Articles</a>
-</div>
-</section>
-{% endif %}
-
-<section id="reviews" class="reviews" style="margin-top:3rem">
-<h2>Client Reviews</h2>
-{% if request.GET.review_sent %}
-<p style="color:#4ade80;text-align:center;margin-bottom:1.5rem;font-weight:600">[Your Custom Copy Placeholder]</p>
-{% endif %}
-{% if reviews %}
-<div style="position:relative;max-width:900px;margin:0 auto 2.5rem">
-<div id="rev-track" style="display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:.5rem">
-{% for r in reviews|slice:":4" %}
-<div class="service-card" style="min-width:280px;flex:1 0 46%;scroll-snap-align:start;text-align:left;margin:0">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
-<strong style="font-size:1.05rem">{{ r.name }}</strong>
-<span style="color:#fbbf24;letter-spacing:2px">{% if r.rating == 5 %}★★★★★{% elif r.rating == 4 %}★★★★☆{% elif r.rating == 3 %}★★★☆☆{% elif r.rating == 2 %}★★☆☆☆{% else %}★☆☆☆☆{% endif %}</span>
-</div>
-<p style="font-size:.95rem;line-height:1.5;margin-bottom:.75rem">{{ r.text }}</p>
-<small style="color:var(--text-muted)">{{ r.created_at|date:"d.m.Y" }}</small>
-</div>
-{% endfor %}
-</div>
-<div style="display:flex;justify-content:center;gap:1rem;margin-top:.8rem">
-<button type="button" class="btn" onclick="document.getElementById('rev-track').scrollBy({left:-320,behavior:'smooth'})" style="padding:.4rem 1.1rem;font-size:1.1rem">‹</button>
-<button type="button" class="btn" onclick="document.getElementById('rev-track').scrollBy({left:320,behavior:'smooth'})" style="padding:.4rem 1.1rem;font-size:1.1rem">›</button>
-</div>
-</div>
-{% else %}
-<p style="color:var(--text-muted);text-align:center;margin-bottom:2rem">[Your Custom Copy Placeholder]</p>
-{% endif %}
-
-<div class="service-card" style="max-width:520px;margin:0 auto;text-align:left">
-<h3 style="margin-bottom:1rem;text-align:center;color:var(--accent)">Leave a Review</h3>
-<form method="POST" class="contact-form" style="margin:0 auto;max-width:100%">
-{% csrf_token %}
-<input type="hidden" name="form_type" value="review">
-<input type="text" name="name" placeholder="[Your Custom Copy Placeholder]" required>
-<select name="rating" style="width:100%;padding:.9rem 1.2rem;border-radius:15px;border:1px solid var(--glass-border);background:rgba(15,23,42,.8);color:#fff;font-family:inherit;font-size:1rem">
-<option value="5">[Your Custom Copy Placeholder]★★★★★ (5 [Your Custom Copy Placeholder]</option>
-<option value="4">[Your Custom Copy Placeholder]★★★★☆ (4 [Your Custom Copy Placeholder]</option>
-<option value="3">[Your Custom Copy Placeholder]★★★☆☆ (3 [Your Custom Copy Placeholder]</option>
-<option value="2">[Your Custom Copy Placeholder]★★☆☆☆ (2 [Your Custom Copy Placeholder]</option>
-<option value="1">[Your Custom Copy Placeholder]★☆☆☆☆ (1 [Your Custom Copy Placeholder]</option>
-</select>
-<textarea name="text" rows="3" placeholder="[Your Custom Copy Placeholder]" required style="width:100%;padding:.9rem 1.2rem;border-radius:15px;border:1px solid var(--glass-border);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:1rem"></textarea>
-<button type="submit" class="btn">Submit Review</button>
-</form>
-</div>
-</section>
-
-<section id="contact" class="contact">
-<h2>[Your Custom Copy Placeholder]</h2>
-<p style="color:var(--text-muted);margin-bottom:1.2rem">[Your Custom Copy Placeholder]</p>
-{% if request.GET.success %}
-<p style="color:var(--accent);font-weight:bold;margin-bottom:1rem">[Your Custom Copy Placeholder]</p>
-{% endif %}
-<form method="POST" class="contact-form">
-{% csrf_token %}
-<input type="text" name="name" placeholder="[Your Custom Copy Placeholder]" required>
-<input type="tel" name="phone" placeholder="[Your Custom Copy Placeholder]MAX" required>
-<label style="display:flex;align-items:flex-start;gap:.6rem;text-align:left;font-size:.82rem;color:var(--text-muted);line-height:1.35;margin:.2rem 0 .4rem">
-<input type="checkbox" name="agree_pdn" required style="width:16px;height:16px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
-<span>[Your Custom Copy Placeholder]<a href="/privacy/" target="_blank" style="color:var(--accent)">[Your Custom Copy Placeholder]</a> [Your Custom Copy Placeholder]<a href="/offer/" target="_blank" style="color:var(--accent)">[Your Custom Copy Placeholder]</a>.</span>
-</label>
+      
 <button type="submit" class="btn">Submit Request</button>
 </form>
 
@@ -473,30 +289,30 @@ function updCalc(){
   if(tr.value==='trial')mo.value='1';
   const m=+mo.value;
   let lic=0,licTxt='[Your Custom Copy Placeholder]';
-  if(tr.value==='trial'){licTxt='[Your Custom Copy Placeholder]₽)';}
-  else if(tr.value==='base'){lic=FRESH_PRICES.base[m];licTxt=`1[Your Custom Copy Placeholder]${m} [Your Custom Copy Placeholder]${lic.toLocaleString('ru-RU')} ₽`;}
-  else if(tr.value==='prof'){lic=FRESH_PRICES.prof[m];licTxt=`1[Your Custom Copy Placeholder]${m} [Your Custom Copy Placeholder]${lic.toLocaleString('ru-RU')} ₽`;}
+  if(tr.value==='trial'){licTxt='[Your Custom Copy Placeholder]$)';}
+  else if(tr.value==='base'){lic=FRESH_PRICES.base[m];licTxt=`1[Your Custom Copy Placeholder]${m} [Your Custom Copy Placeholder]${lic.toLocaleString('ru-RU')} $`;}
+  else if(tr.value==='prof'){lic=FRESH_PRICES.prof[m];licTxt=`1[Your Custom Copy Placeholder]${m} [Your Custom Copy Placeholder]${lic.toLocaleString('ru-RU')} $`;}
   const sc=+se.value;
   let sCost=0;
   if(sc>0&&tr.value!=='none'&&tr.value!=='trial'){
     sCost=sc*FRESH_PRICES.sess[m];
-    licTxt+=` + ${sc} [Your Custom Copy Placeholder]${sCost.toLocaleString('ru-RU')} ₽)`;
+    licTxt+=` + ${sc} [Your Custom Copy Placeholder]${sCost.toLocaleString('ru-RU')} $)`;
   }
   let srv=0,srvList=[];
-  if(document.getElementById('c-start').checked){srv+=4500;srvList.push('«[Your Custom Copy Placeholder]₽');}
-  if(document.getElementById('c-comfort').checked){srv+=7500;srvList.push('«[Your Custom Copy Placeholder]₽');}
-  if(document.getElementById('c-bank').checked){srv+=2500;srvList.push('[Your Custom Copy Placeholder]₽');}
+  if(document.getElementById('c-start').checked){srv+=4500;srvList.push('«[Your Custom Copy Placeholder]$');}
+  if(document.getElementById('c-comfort').checked){srv+=7500;srvList.push('«[Your Custom Copy Placeholder]$');}
+  if(document.getElementById('c-bank').checked){srv+=2500;srvList.push('[Your Custom Copy Placeholder]$');}
   const total=lic+sCost+srv;
   const srvTxt=srvList.length?srvList.join(', '):'[Your Custom Copy Placeholder]';
   const bd=document.getElementById('c-breakdown');bd.textContent='';const b1=document.createElement('b');b1.textContent=licTxt;const b2=document.createElement('b');b2.textContent=srvTxt;bd.append('[Your Custom Copy Placeholder]',b1,document.createElement('br'),'[Your Custom Copy Placeholder]',b2);
-  document.getElementById('c-total').textContent=total.toLocaleString('ru-RU')+' ₽';
-  calcSummary=`[Your Custom Copy Placeholder]${licTxt}; [Your Custom Copy Placeholder]${srvTxt}; [Your Custom Copy Placeholder]${total.toLocaleString('ru-RU')} ₽`;
+  document.getElementById('c-total').textContent=total.toLocaleString('ru-RU')+' $';
+  calcSummary=`[Your Custom Copy Placeholder]${licTxt}; [Your Custom Copy Placeholder]${srvTxt}; [Your Custom Copy Placeholder]${total.toLocaleString('ru-RU')} $`;
 }
 function applyCalc(){updCalc();setPlan(calcSummary);if(typeof ym==='function')ym(114886431,'reachGoal','calc_apply');}
 document.addEventListener('DOMContentLoaded',updCalc);
 </script>
 <div id="cookie-bar" style="display:none;position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:calc(100% - 2rem);max-width:760px;background:#0f172a;border:1px solid var(--accent);border-radius:16px;padding:.9rem 1.2rem;z-index:999;box-shadow:0 12px 35px rgba(0,0,0,.6);align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
-<span style="font-size:.84rem;color:var(--text-muted);line-height:1.4;flex:1;min-width:220px">[Your Custom Copy Placeholder]cookie [Your Custom Copy Placeholder]<a href="/privacy/" style="color:var(--accent)">[Your Custom Copy Placeholder]</a>.</span>
+<span style="font-size:.84rem;color:var(--text-muted);line-height:1.4;flex:1;min-width:220px">[Your Custom Copy Placeholder]cookie [Your Custom Copy Placeholder].</span>
 <button type="button" class="btn" style="margin:0;padding:.45rem 1.1rem;font-size:.85rem" onclick="localStorage.setItem('ds_cookie_ok','1');document.getElementById('cookie-bar').style.display='none'">Accept</button>
 </div>
 <script>if(!localStorage.getItem('ds_cookie_ok'))document.getElementById('cookie-bar').style.display='flex';
