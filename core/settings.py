@@ -107,7 +107,7 @@ X_FRAME_OPTIONS = 'DENY'
 if 'open.open.danisystems.top' not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append('open.open.danisystems.top')
 
-if os.environ.get('PG_PASSWORD'):
+if False:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
@@ -127,11 +127,23 @@ if os.environ.get('PG_PASSWORD'):
         },
     }
 
-if os.environ.get('PG_PASSWORD'):
+if False:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
             'NAME': 'dani_systems_ru',
+            'USER': 'dani_db',
+            'PASSWORD': os.environ['PG_PASSWORD'],
+            'HOST': '127.0.0.1',
+            'PORT': '5432',
+        }
+    }
+
+if os.environ.get('PG_PASSWORD'):
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': 'openbiz_en',
             'USER': 'dani_db',
             'PASSWORD': os.environ['PG_PASSWORD'],
             'HOST': '127.0.0.1',
