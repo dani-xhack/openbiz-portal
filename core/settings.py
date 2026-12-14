@@ -150,3 +150,5 @@ if os.environ.get('PG_PASSWORD'):
             'PORT': '5432',
         }
     }
+
+ALLOWED_HOSTS.append('open.danisystems.top')

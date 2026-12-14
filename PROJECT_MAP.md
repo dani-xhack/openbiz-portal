@@ -1,26 +1,32 @@
-# Dani Systems — Карта проекта и памятка владельца
+# OpenBiz Portal — Ultra-Light Self-Hosted Django Business Portal, Live CRM & CI/CD Engine
 
-## 1. Стек и инфраструктура
-- **Backend:** Django 6 + SQLite + Gunicorn + Nginx
-- **Frontend:** Единый тёмный стиль `web/static/web/css/style.css` (`#0b1120` / `#111827`), двухколоночный макет с правым `navbar` и мобильной кнопкой (4 точки) на современном CSS `clamp()` без `@media`-запросов
-- **Локально:** `~/dani_systems` (Void Linux x86_64, ветка `main`)
-- **Боевой сервер:** `ssh ams` -> `/var/www/dani_systems` (`dani_systems.service`)
-- **Аналитика и SEO:** Яндекс Метрика `114886431` (цели: `calc_apply`, `lead_submit`), микроразметка Schema.org JSON-LD (`FAQPage`, `ProfessionalService`, `CollectionPage`, `BlogPosting`, `BreadcrumbList`), `sitemap.xml`, `robots.txt`
+**OpenBiz Portal** is a lightweight, zero-bloat business portal and CRM built on **Django 6 + PostgreSQL / SQLite + Gunicorn + Nginx**. Originally engineered for real-world IT automation and consulting operations, it is now stripped of personal credentials and shared freely with humanity.
 
-## 2. Основные модули
-- `core/` — настройки (`fail-closed` `DEBUG=False` и проверка `DJANGO_SECRET_KEY`), `SanitizePostMiddleware` (XSS), маршруты админки (`manage/`)
-- `web/models.py` — `Lead`, `Ticket` (ограничение `time_spent <= 60000`), `ClientProfile`, `Invoice`, `BlogPost`, `RecommendedService`
-- `web/views.py` — главная (`/`), блог (`/blog/`), витрина Т-Бизнес (`/recommended/`), ЛК клиента (`/cabinet/`), ЛК партнёра (`/partner/`, лимит списания `1..600` мин за раз), управление заявками (`/manage/`)
-- `web/templates/web/` — шаблоны сайта, блок «Почему Dani Systems?» с портретом и лайтбоксом документов (`founder.webp`, `tbank_cert.webp`, `diplom.webp`), счёт (`invoice_print.html`), оферта (`offer.html`), ПДн (`privacy.html`)
-- `teleport/` — развлекательный IT-портал (`/teleport/`), стили вынесены в `style.css`
+## Why OpenBiz Portal?
+- **Ultra-Light Stack:** Pure Django + PostgreSQL/SQLite + Gunicorn + Nginx. No heavy SPA bundles, no Webpack build steps, no Redis overhead. Runs smoothly on any affordable Ubuntu VPS.
+- **Live AJAX Without Page Reloads:** Lead forms, service calculators, reviews, and client/dispatcher ticket status updates work asynchronously via `fetch()` with instant messenger webhook alerts.
+- **Full CRM & Minute-Balance Ticketing:** Client cabinet (`/cabinet/`) with prepaid minute balance and live status tracking, Specialist cabinet (`/partner/`) with validated time logging (1–600 min cap), and Dispatcher admin panel (`/manage/`).
+- **Zero-Media-Query Fluid CSS:** Single compact stylesheet powered by modern CSS `clamp()`, Grid, and Flexbox — adapts seamlessly from 4K monitors to mobile screens with a 4-dot mobile menu.
+- **Signature «Teleport» & Live HEX-Jokes Module (`/teleport/`):** Built-in developer easter egg featuring a live AJAX-polling feed of hexadecimal-encoded IT jokes with one-click client-side UTF-8 / Windows-1251 decoding, a plain-language tech dictionary, and interactive AI Oracles.
+- **Production Security & SEO:** 3-layer XSS protection (`SanitizePostMiddleware`, template auto-escaping, safe DOM nodes), fail-closed `DEBUG=False` checks, CSP headers, Schema.org JSON-LD markup, dynamic `sitemap.xml`, `robots.txt`, and an SEO blog (`/blog/`).
 
-## 3. Текущие активные режимы (важно!)
-1. **1С:Фреш в режиме предзаказа:** генерация счетов (`Invoice`) в `web/views.py` временно заменена на создание лида `[Предзаказ 1С:Фреш]` до подписания партнёрского договора через дистрибьютора 1С.
-2. **Агентская витрина Т-Бизнес:** встроена в первый экран `index.html` и в `cabinet.html` (22 продукта, приём заявок без внешних реферальных ссылок и без `erid`).
-3. **Юридическое соответствие:** акцепт 152-ФЗ и Оферты во всех формах, cookie-баннер, полные реквизиты ИП в подвале и документах, закрытый канал исполнения заказов в мессенджере MAX.
+## Indestructible Ubuntu CI/CD Pipeline
+```text
+Local Repo (Laptop) -> git push -> GitHub Actions (pytest suite) -> SSH Auto-Deploy to Ubuntu VPS -> Gunicorn Restart
+```
 
-## 4. Команды разработки, деплоя и отката
-- **Тесты:** `./venv/bin/pytest web/test_suite.py` (6 автотестов)
-- **Миграции на сервере:** `ssh ams "cd /var/www/dani_systems && ./venv/bin/python manage.py migrate"`
-- **Деплой:** `git push && ssh ams "cd /var/www/dani_systems && git fetch origin && git reset --hard origin/main && sudo systemctl restart dani_systems.service"`
-- **Откат на стабильный релиз:** `git checkout baseline-2026-12-12`
+## Quick Start (5 Minutes)
+```bash
+git clone https://github.com
+cd openbiz-portal
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # Customize your brand name, secret key & webhook URL
+pytest                 # Run automated regression test suite
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+## Support Open Source
+Released under **GNU Affero General Public License v3.0 (AGPLv3)**. If this codebase saves you weeks of work, support the author (recommended minimum: **$5** in **USDT TRC-20**).
